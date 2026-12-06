@@ -42,8 +42,8 @@ $DG export pieces/exoplanets exoplanets.mp4   # and --format 16:9
 Real data only, from a named primary source, downloaded without an account or key, with the source and download date in `data/SOURCE.md` and on screen. Callouts go only where the data shows the event. The video never claims one thing caused another.
 
 ## Tested on
-- Windows 11 (Intel Iris Xe): PowerShell, Node 22, Chromium from Playwright, ffmpeg 7, Kokoro through `KOKORO_PY`, whisper.cpp at `~/.cache/whisper`. A 58 s Short renders in under a minute per format.
-- macOS: the same commands should work; set `KOKORO_PY` if your default `python3` lacks kokoro-onnx.
+- Windows 11 (Intel Iris Xe): PowerShell, Node 26, Chromium from Playwright, ffmpeg 9, Kokoro through `KOKORO_PY`, whisper.cpp at `~/.cache/whisper`. A 58 s Short renders in under a minute per format.
+- macOS and Linux: not tested yet. Nothing in the code is Windows-only, so it should run; set `KOKORO_PY` if your default `python3` lacks kokoro-onnx. Reports welcome.
 
 ## Credits and licence
 MIT, see [LICENSE](LICENSE). Fonts: Geist and Instrument Serif (both SIL OFL 1.1), licences in `engine/fonts`. Example data: NASA Exoplanet Archive. Details in [NOTICE.md](NOTICE.md).
