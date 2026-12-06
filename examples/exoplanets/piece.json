@@ -1,0 +1,76 @@
+{
+ "title": "Planets found around other stars",
+ "formats": [
+  "9:16",
+  "16:9"
+ ],
+ "fps": 30,
+ "palette": "nova",
+ "series": "In one chart",
+ "headline": "Planets found around other stars*",
+ "data": {
+  "file": "data/planets.csv",
+  "date": "disc_pubdate",
+  "agg": "count",
+  "period": "month",
+  "start": "1992-01",
+  "end": "2026-12"
+ },
+ "show": "cumulative",
+ "yMin": 5,
+ "counter": {
+  "label": [
+   "Planets found",
+   "since 1992"
+  ]
+ },
+ "accent": {
+  "text": "{n} new planets that year",
+  "one": "1 new planet that year",
+  "last": "{n} so far this year",
+  "period": "year"
+ },
+ "axis": {
+  "title": "Confirmed planets, running total"
+ },
+ "events": [
+  {
+   "date": "1995-11",
+   "label": "51 PEGASI B",
+   "sub": "first around a Sun-like star",
+   "spike": false,
+   "side": "right",
+   "hold": 4
+  },
+  {
+   "date": "2014-03",
+   "label": "715 IN ONE DAY",
+   "sub": "Kepler, NASA, Feb 2014"
+  },
+  {
+   "date": "2016-05",
+   "label": "1,284 IN ONE DAY",
+   "sub": "Kepler, NASA, May 2016"
+  }
+ ],
+ "endCallout": {
+  "label": "{v}",
+  "sub": "confirmed by Dec 6, 2026"
+ },
+ "footnote": "*Confirmed planets in the NASA Exoplanet Archive, counted by the month their discovery paper came out, Jan 1992 to Dec 6, 2026. Candidates not yet confirmed are not counted.",
+ "texture": [
+  "51 Pegasi b",
+  "Kepler-22b",
+  "TRAPPIST-1e",
+  "HD 209458 b",
+  "Proxima b",
+  "K2-18b",
+  "TOI-700 d",
+  "WASP-12b"
+ ],
+ "music": {
+  "mood": "calm"
+ },
+ "musicDb": -8,
+ "fadeIn": false
+}

@@ -1,0 +1,44 @@
+{
+ "title": "My chart",
+ "formats": [
+  "9:16",
+  "16:9"
+ ],
+ "fps": 30,
+ "palette": "nova",
+ "duration": 24,
+ "series": "In one chart",
+ "headline": "Planets found around other stars*",
+ "data": {
+  "file": "data/planets-per-year.csv",
+  "date": "year",
+  "value": "planets",
+  "agg": "sum",
+  "period": "year"
+ },
+ "show": "cumulative",
+ "counter": {
+  "label": [
+   "Planets found",
+   "since 1992"
+  ]
+ },
+ "accent": {
+  "text": "{n} new planets that year",
+  "one": "1 new planet that year",
+  "period": "year"
+ },
+ "axis": {
+  "title": "Confirmed planets, running total"
+ },
+ "events": [],
+ "endCallout": {
+  "label": "{v}",
+  "sub": "confirmed so far"
+ },
+ "footnote": "*Confirmed planets in the NASA Exoplanet Archive by the year their discovery paper came out. Candidates are not counted.",
+ "music": {
+  "mood": "calm"
+ },
+ "musicDb": -8
+}

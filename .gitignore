@@ -1,0 +1,8 @@
+node_modules/
+renders/
+frames-*/
+*.wav
+!examples/**/*.wav
+look*.png
+sheet*.png
+.DS_Store

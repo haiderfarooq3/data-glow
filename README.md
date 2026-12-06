@@ -1,0 +1,49 @@
+# data-glow
+
+Glowing "data over the years" chart videos, made in code from real data. A line draws itself across a dark screen with a bright tip, the area under it fills with a hatched colour gradient, the y axis grows with the numbers, a big year counter and a running total count up, callouts land on the dates where the data jumps, and a soft glow rises from the bottom as the values climb. A narrator (or just music) carries it, with word-by-word captions and a small footnote naming the source.
+
+It is a [Claude Code](https://claude.com/claude-code) skill: give Claude a topic and a real dataset, and it checks the facts, writes the script, records the voice, times the chart to the words and renders the video. Everything is free and runs on your own computer: no API keys, no paid voices, no stock footage.
+
+**Demo:** DEMO_LINK
+
+![Frames from the demo](docs/demo-frames.jpg)
+
+## What you get
+- 9:16 (Shorts, Reels, TikTok) and 16:9 from the same piece, 1080p at 30 fps, H.264 + AAC at about -14 LUFS, plus an SRT caption file.
+- A data kit: CSV or JSON in, monthly or yearly periods, counts, sums or means, running totals and rolling sums.
+- A playhead you time to the narration (`track('feb:715', '2014-03')`), with an optional cut so the hook can show the finished chart first.
+- Event callouts that the check only accepts on dates where the data really jumps.
+- Four palettes, bundled open fonts, music and sounds made in code.
+- A `check` step for the Shorts safe zone, captions covering text, overlapping labels, bad dates and non-deterministic frames.
+
+## Install
+Needs Node 18+, ffmpeg, Python 3 with `kokoro-onnx` + `soundfile` (and the Kokoro model files), and whisper.cpp with `ggml-base.en.bin`. Music-only pieces need only Node and ffmpeg.
+
+```bash
+git clone https://github.com/haiderfarooq3/data-glow ~/.claude/skills/data-glow
+cd ~/.claude/skills/data-glow && npm install && npx playwright install chromium
+node bin/data-glow.mjs doctor
+```
+
+## Use
+Ask Claude Code for "a data-glow Short on how many planets we've found around other stars" (or any real series). By hand:
+
+```bash
+DG="node ~/.claude/skills/data-glow/bin/data-glow.mjs"
+$DG new pieces/exoplanets --from exoplanets   # the narrated example (NASA Exoplanet Archive data)
+$DG voice pieces/exoplanets                   # Kokoro voice + whisper word timing
+$DG still pieces/exoplanets 1,6.5,17,33,55 sheet.png --scale 0.25 --cols 5
+$DG check pieces/exoplanets                   # and --format 16:9
+$DG export pieces/exoplanets exoplanets.mp4   # and --format 16:9
+```
+`$DG new pieces/mine` gives a music-only starter. See [SKILL.md](SKILL.md) for every option.
+
+## Data rules
+Real data only, from a named primary source, downloaded without an account or key, with the source and download date in `data/SOURCE.md` and on screen. Callouts go only where the data shows the event. The video never claims one thing caused another.
+
+## Tested on
+- Windows 11 (Intel Iris Xe): PowerShell, Node 22, Chromium from Playwright, ffmpeg 7, Kokoro through `KOKORO_PY`, whisper.cpp at `~/.cache/whisper`. A 58 s Short renders in under a minute per format.
+- macOS: the same commands should work; set `KOKORO_PY` if your default `python3` lacks kokoro-onnx.
+
+## Credits and licence
+MIT, see [LICENSE](LICENSE). Fonts: Geist and Instrument Serif (both SIL OFL 1.1), licences in `engine/fonts`. Example data: NASA Exoplanet Archive. Details in [NOTICE.md](NOTICE.md).

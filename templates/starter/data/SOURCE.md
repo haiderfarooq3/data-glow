@@ -1,0 +1,2 @@
+# Data source
+Yearly totals of confirmed planets by the year their discovery paper came out, counted from the NASA Exoplanet Archive pscomppars table (TAP query https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select%20pl_name%2Chostname%2Cdisc_year%2Cdisc_pubdate%2Cdiscoverymethod%2Cdisc_facility%20from%20pscomppars%20order%20by%20disc_pubdate&format=csv), retrieved 2026-12-06. Replace this file with your own real data and say where it came from.

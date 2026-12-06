@@ -1,0 +1,69 @@
+{
+ "lead": 0.5,
+ "tail": 2.3,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "We now know of more than 6,400 planets around other stars.",
+   "say": "We now know of more than six thousand four hundred planets around other stars.",
+   "after": 0.35
+  },
+  {
+   "id": "first",
+   "text": "In 1992, there were just two.",
+   "say": "In nineteen ninety-two, there were just two.",
+   "after": 0.3
+  },
+  {
+   "id": "pulsar",
+   "text": "Both circled a pulsar, the spinning core left behind when a star exploded.",
+   "after": 0.25
+  },
+  {
+   "id": "peg",
+   "text": "In 1995 came the first one around a star like our Sun, 51 Pegasi b.",
+   "say": "In nineteen ninety-five came the first one around a star like our Sun, fifty-one Pegasi B.",
+   "after": 0.25
+  },
+  {
+   "id": "slow",
+   "text": "For the next ten years, they turned up a few dozen a year at most.",
+   "after": 0.25,
+   "speed": 1
+  },
+  {
+   "id": "kepler",
+   "text": "Then NASA's Kepler telescope stared at one patch of sky, watching stars dim as planets passed in front.",
+   "after": 0.25
+  },
+  {
+   "id": "feb",
+   "text": "In February 2014, NASA announced 715 new planets in one day.",
+   "say": "In February twenty fourteen, NASA announced seven hundred fifteen new planets in one day.",
+   "after": 0.3
+  },
+  {
+   "id": "may",
+   "text": "In May 2016, it announced 1,284 more.",
+   "say": "In May twenty sixteen, it announced twelve hundred eighty-four more.",
+   "after": 0.3
+  },
+  {
+   "id": "tess",
+   "text": "Since 2018, a telescope called TESS has found over 1,000 more.",
+   "say": "Since twenty eighteen, a telescope called TESS has found over a thousand more.",
+   "after": 0.25
+  },
+  {
+   "id": "caveat",
+   "text": "This chart counts confirmed planets only. Thousands of candidates are still being checked.",
+   "after": 0.3
+  },
+  {
+   "id": "payoff",
+   "text": "Only 99 were found by taking a picture. The rest mostly showed up as a star that dims or wobbles.",
+   "say": "Only ninety-nine were found by taking a picture. The rest mostly showed up as a star that dims, or wobbles.",
+   "after": 0.2
+  }
+ ]
+}
