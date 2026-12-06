@@ -4,9 +4,13 @@ Glowing "data over the years" chart videos, made in code from real data. A line 
 
 It is a [Claude Code](https://claude.com/claude-code) skill: give Claude a topic and a real dataset, and it checks the facts, writes the script, records the voice, times the chart to the words and renders the video. Everything is free and runs on your own computer: no API keys, no paid voices, no stock footage.
 
-**Demo:** DEMO_LINK
+Demo Short: [We went from 2 known planets to 6,476](https://youtube.com/shorts/58-HPhUHBjU) (every planet found around another star, from NASA Exoplanet Archive data; public from December 17, 2026).
+
+Write-up: https://haiderfarooq.dev/blog/data-glow-glowing-data-chart-videos-in-code
 
 ![Frames from the demo](docs/demo-frames.jpg)
+
+A 540x960 preview of the first 20 seconds is in [docs/demo.mp4](docs/demo.mp4).
 
 ## What you get
 - 9:16 (Shorts, Reels, TikTok) and 16:9 from the same piece, 1080p at 30 fps, H.264 + AAC at about -14 LUFS, plus an SRT caption file.
