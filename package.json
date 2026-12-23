@@ -1,1 +1,1 @@
-{ "name": "data-glow", "version": "1.1.0", "private": true, "description": "data-glow: glowing data-over-time chart videos drawn in code", "type": "module", "dependencies": { "playwright": "1.58.0" } }
+{ "name": "data-glow", "version": "1.1.1", "private": true, "description": "data-glow: glowing data-over-time chart videos drawn in code", "type": "module", "dependencies": { "playwright": "1.58.0" } }
