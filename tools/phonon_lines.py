@@ -57,7 +57,7 @@ if JOB:
     J = json.loads(sys.stdin.buffer.read().decode('utf-8-sig')); v, s, n = J.get('voice', voice), float(J.get('speed', speed)), int(J.get('seed', seed))
     for L in J['lines']: sf.write(L['out'], take(L['text'], L.get('voice', v), float(L.get('speed', s)), int(L.get('seed', n))), sr)
     sys.exit()
-piece = a[0]; sp = os.path.join(piece, 'voice', 'script.json'); S = json.load(open(sp, encoding='utf-8-sig'))
+piece = a[0]; sp = os.path.join(piece, 'voice', 'script.json'); raw = open(sp, encoding='utf-8-sig').read(); S = json.loads(raw)
 for L in S['lines']:
     if L['id'] == 'voice': sys.exit('a line id cannot be "voice" (voice/voice.wav is the assembled track); rename it')
     if only and L['id'] not in only.split(','): continue
@@ -66,4 +66,4 @@ for L in S['lines']:
     s = take(text, L.get('voice', voice), float(L.get('speed', speed)), int(L.get('seed', seed)))
     sf.write(os.path.join(piece, 'voice', L['id'] + '.wav'), s, sr); L['file'] = L['id'] + '.wav'
     print(f"{L['id']}: {len(s)/sr:.2f}s  {len(text.split())/(len(s)/sr):.2f} w/s", flush=True)
-json.dump(S, open(sp, 'w'), indent=1)
+with open(sp, 'w', encoding='utf-8', newline='\n') as f: json.dump(S, f, indent=1, ensure_ascii=raw.isascii()); f.write('\n')   # accents stay as you typed them
