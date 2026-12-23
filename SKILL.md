@@ -1,6 +1,6 @@
 ---
 name: "data-glow"
-description: "Make a narrated (or music-only) 'data over the years' chart video from one real dataset: a near-black screen where a glowing line draws itself left to right with a bright tip, the area under it fills with a hatched colour gradient, the y axis rescales smoothly as the numbers grow, a big year counter and a running total count up, a serif accent line names the moment, callouts land on the dates where the data really jumps, a soft glow rises from the bottom as the values climb, and a tiny footnote carries the source and the caveats; captions follow the voice word by word. Free and local: Canvas 2D in headless Chromium, Kokoro voice, whisper.cpp word timing, ffmpeg, music made in code. 9:16 and 16:9 from the same piece. Use for 'how X grew over the years' Shorts, data stories, milestones in numbers, or when the user asks for a glowing chart, data-over-time or 'number goes up' video. Real data only: every piece names its primary source."
+description: "Make a narrated (or music-only) 'data over the years' chart video from one real dataset: a near-black screen where a glowing line draws itself left to right with a bright tip, the area under it fills with a hatched colour gradient, the y axis rescales smoothly as the numbers grow, a big year counter and a running total count up, a serif accent line names the moment, callouts land on the dates where the data really jumps, a soft glow rises from the bottom as the values climb, and a tiny footnote carries the source and the caveats; captions follow the voice word by word. Free and local: Canvas 2D in headless Chromium, Phonon or Kokoro voice, whisper.cpp word timing, ffmpeg, music made in code. 9:16 and 16:9 from the same piece. Use for 'how X grew over the years' Shorts, data stories, milestones in numbers, or when the user asks for a glowing chart, data-over-time or 'number goes up' video. Real data only: every piece names its primary source."
 argument-hint: "[topic + dataset] [9:16 | 16:9]"
 ---
 
@@ -11,7 +11,7 @@ You make 25-90 s chart videos about ONE real series (monthly or yearly), told on
 Everything runs through `bin/data-glow.mjs` in this skill folder. Call it `DG="node <this skill dir>/bin/data-glow.mjs"`. Pieces live in the user's project, e.g. `<project>/pieces/<name>/`.
 
 ## 0. Setup check
-`$DG doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and Kokoro (Python + model files), and prints the fix for anything missing. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
+`$DG doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and the narrator, and prints the fix for anything missing. No Phonon yet? `$DG voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
 
 ## 1. Data first (hard rules)
 - Only real data from a named primary source (a national statistics office, NASA, NOAA, NIST, the World Bank, FRED, Our World in Data, an official archive). Download it free, without an API key or an account, into `<piece>/data/`, and write `data/SOURCE.md`: the exact URL or query, the date you downloaded it, and what each column means.
@@ -21,8 +21,11 @@ Everything runs through `bin/data-glow.mjs` in this skill folder. Call it `DG="n
 
 ## 2. Script + voice (narrated pieces)
 - 10-14 lines for a 45-60 s Short, about 3 words a second. Hook first: the end number, a jump, or a surprising old number. Check every claim against two reliable sources (the dataset counts as one for its own numbers) and keep a source list.
-- Digits in `text`, the spoken form in `say` when Kokoro would misread them. `voice/script.json`: `{ "lead": 0.5, "tail": 2.3, "lines": [{ "id": "hook", "text": "...", "say": "...", "after": 0.3 }] }`.
-- `$DG new <project>/pieces/<name>` copies the music-only starter (`--from exoplanets` copies the full narrated example). Then `$DG voice <piece> [--voice am_michael] [--speed 1.15]`; read the `align: N/M words heard` line (aim for 90%+), reword misheard words, give lines over ~3.5 words/s `"speed": 1.0` and redo them with `--only id1,id2`.
+- Digits in `text`, the spoken form in `say` when the narrator would misread them. `voice/script.json`: `{ "lead": 0.5, "tail": 2.3, "lines": [{ "id": "hook", "text": "...", "say": "...", "after": 0.3 }] }`.
+- `$DG new <project>/pieces/<name>` copies the music-only starter (`--from exoplanets` copies the full narrated example). Then `$DG voice <piece> [--voice Preston] [--speed 1.15]`; read the `align: N/M words heard` line (aim for 90%+), reword misheard words, give lines over ~3.5 words/s `"speed": 1.0` and redo them with `--only id1,id2`.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Preston` at speed 1.15: steady and clear, so every number lands. Others: `Miles` (drops low and comes back up: stories, twists, how things work), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 - Music-only: leave out the voice, set `"duration": 30` in piece.json; the playhead then runs evenly from the first to the last period and holds for `holdEnd` (2.4 s).
 
 ## 3. piece.json

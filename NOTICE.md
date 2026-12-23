@@ -13,4 +13,5 @@ data-glow is original code by Haider Farooq (MIT, see LICENSE). The chart, the g
 - examples/exoplanets and templates/starter use data from the NASA Exoplanet Archive (https://exoplanetarchive.ipac.caltech.edu/), downloaded on 2026-12-06 (query and details in each data/SOURCE.md). "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
 
 ## Tools it runs (installed separately, not bundled)
+- Phonon, installed separately, for the voice: the `phonon-31m-en` model and its voices by Gradium (Apache-2.0, https://huggingface.co/gradium/phonon-31m-en and https://huggingface.co/gradium/phonon-voices) and the `ptts` package that runs them (MIT or Apache-2.0, https://github.com/gradium-ai/xn-ptts). Only this English 31m model: Gradium's other sizes are CC BY-NC.
 - Playwright + Chromium (Apache 2.0), ffmpeg (LGPL/GPL builds), Kokoro TTS via kokoro-onnx (Apache 2.0), whisper.cpp (MIT) with the ggml-base.en model (MIT).
