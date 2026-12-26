@@ -64,3 +64,5 @@ Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voic
 
 ## Credits and licence
 MIT, see [LICENSE](LICENSE). Fonts: Geist and Instrument Serif (both SIL OFL 1.1), licences in `engine/fonts`. Example data: NASA Exoplanet Archive. Details in [NOTICE.md](NOTICE.md).
+
+Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=data-glow#start).
